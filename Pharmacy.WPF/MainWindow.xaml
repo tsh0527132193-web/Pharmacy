@@ -1,0 +1,53 @@
+﻿<Window x:Class="Pharmacy.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Pharmacy.WPF"
+        mc:Ignorable="d"
+        Title="בית מרקחת - רשימת קטגוריות"
+        Height="450" Width="600"
+        FlowDirection="RightToLeft"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F7F9">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="רשימת קטגוריות"
+                   FontSize="24" FontWeight="Bold"
+                   Foreground="#0B4F6C"
+                   Margin="0,0,0,15"/>
+
+        <DataGrid Grid.Row="1"
+                  x:Name="CategoriesGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  FontSize="14" RowHeight="30"
+                  AlternatingRowBackground="#EAF3F8"
+                  GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="מספר"         Binding="{Binding Id}"             Width="80"/>
+                <DataGridTextColumn Header="שם הקטגוריה"  Binding="{Binding Name}"           Width="*"/>
+                <DataGridTextColumn Header="מספר תרופות" Binding="{Binding MedicinesCount}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Grid.Row="2"
+                x:Name="AddButton"
+                Content="הוספת קטגוריה חדשה"
+                Click="AddButton_Click"
+                HorizontalAlignment="Left"
+                Margin="0,15,0,0" Padding="20,8"
+                FontSize="14"
+                Background="#0B4F6C" Foreground="White"
+                BorderThickness="0"/>
+    </Grid>
+</Window>

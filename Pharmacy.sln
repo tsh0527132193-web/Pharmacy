@@ -13,6 +13,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pharmacy.BL", "Pharmacy.BL\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pharmacy.DTO", "Pharmacy.DTO\Pharmacy.DTO.csproj", "{810B7511-9A7C-4503-8173-BAEF1B43AF1A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pharmacy.WPF", "Pharmacy.WPF\Pharmacy.WPF.csproj", "{BA89B942-A625-4190-9E3D-4A17FF2ABFBB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{810B7511-9A7C-4503-8173-BAEF1B43AF1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{810B7511-9A7C-4503-8173-BAEF1B43AF1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{810B7511-9A7C-4503-8173-BAEF1B43AF1A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BA89B942-A625-4190-9E3D-4A17FF2ABFBB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BA89B942-A625-4190-9E3D-4A17FF2ABFBB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BA89B942-A625-4190-9E3D-4A17FF2ABFBB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BA89B942-A625-4190-9E3D-4A17FF2ABFBB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
