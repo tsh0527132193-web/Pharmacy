@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Pharmacy.BL;
-using Pharmacy.Entities;
+using Pharmacy.DTO;
 
 namespace PharmacyApi.Controllers
 {
@@ -11,7 +11,7 @@ namespace PharmacyApi.Controllers
         private readonly CategoryBl bl = new CategoryBl();
 
         [HttpGet]
-        public ActionResult<List<Category>> GetAll()
+        public ActionResult<List<CategoryDTO>> GetAll()
         {
             try
             {
@@ -24,11 +24,11 @@ namespace PharmacyApi.Controllers
         }
 
         [HttpGet("{id}")]
-        public ActionResult<Category> GetById(int id)
+        public ActionResult<CategoryDTO> GetById(int id)
         {
             try
             {
-                Category? category = bl.GetById(id);
+                CategoryDTO? category = bl.GetById(id);
                 if (category == null)
                     return NotFound();
                 return Ok(category);
@@ -44,12 +44,12 @@ namespace PharmacyApi.Controllers
         }
 
         [HttpPost]
-        public ActionResult<Category> Post(Category category)
+        public ActionResult<CategoryDTO> Post(CategoryDTO category)
         {
             try
             {
-                Category created = bl.Add(category);
-                return CreatedAtAction(nameof(GetById), new { id = created.CategoryId }, created);
+                CategoryDTO created = bl.Add(category);
+                return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
             }
             catch (ArgumentException ex)
             {
@@ -62,7 +62,7 @@ namespace PharmacyApi.Controllers
         }
 
         [HttpPut("{id}")]
-        public IActionResult Put(int id, Category category)
+        public IActionResult Put(int id, CategoryDTO category)
         {
             try
             {

@@ -16,7 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Pharmacy.BL\Pharmacy.BL.csproj" />
-    <ProjectReference Include="..\Pharmacy.Entities\Pharmacy.Entities.csproj" />
+    <ProjectReference Include="..\Pharmacy.DTO\Pharmacy.DTO.csproj" />
   </ItemGroup>
 
 </Project>

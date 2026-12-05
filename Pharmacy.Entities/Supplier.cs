@@ -16,7 +16,6 @@ namespace Pharmacy.Entities
 
         [MaxLength(100)]
         public string? Address { get; set; }
-
         public virtual ICollection<Medicine> Medicines { get; set; } = new List<Medicine>();
     }
 }

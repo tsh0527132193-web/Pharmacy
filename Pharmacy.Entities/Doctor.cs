@@ -14,7 +14,6 @@ namespace Pharmacy.Entities
         [Required]
         [MaxLength(10)]
         public string LicenseNumber { get; set; } = string.Empty;
-
         public virtual ICollection<Prescription> Prescriptions { get; set; } = new List<Prescription>();
     }
 }

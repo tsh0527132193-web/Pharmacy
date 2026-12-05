@@ -18,7 +18,6 @@ namespace Pharmacy.Entities
         [MaxLength(9)]
         public string? CustomerId { get; set; }
         public virtual Customer? Customer { get; set; }
-
         public virtual ICollection<SaleDetail> SaleDetails { get; set; } = new List<SaleDetail>();
     }
 }

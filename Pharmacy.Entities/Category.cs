@@ -12,7 +12,6 @@ namespace Pharmacy.Entities
         [MaxLength(50)]
         [Column("Name")]
         public string CategoryName { get; set; } = string.Empty;
-
         public virtual ICollection<Medicine> Medicines { get; set; } = new List<Medicine>();
     }
 }

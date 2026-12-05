@@ -12,7 +12,6 @@ namespace Pharmacy.Entities
         [ForeignKey("Medicine")]
         public int MedicineId { get; set; }
         public virtual Medicine Medicine { get; set; } = null!;
-
         public int Quantity { get; set; }
 
         [Precision(10, 2)]

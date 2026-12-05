@@ -8,12 +8,16 @@ namespace Pharmacy.DAL
         public List<Category> GetAll()
         {
             using PharmacyContext db = new PharmacyContext();
-            return db.Categories.ToList();
+            return db.Categories
+                     .Include(c => c.Medicines)
+                     .ToList();
         }
         public Category? GetById(int id)
         {
             using PharmacyContext db = new PharmacyContext();
-            return db.Categories.Find(id);
+            return db.Categories
+                     .Include(c => c.Medicines)
+                     .FirstOrDefault(c => c.CategoryId == id);
         }
         public bool ExistsByName(string name, int excludeId)
         {

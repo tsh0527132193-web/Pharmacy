@@ -15,7 +15,6 @@ namespace Pharmacy.Entities
 
         [Precision(10, 2)]
         public decimal Price { get; set; }
-
         public int StockQuantity { get; set; }
         public DateTime ExpiryDate { get; set; }
         public bool RequiresPrescription { get; set; }
@@ -27,7 +26,6 @@ namespace Pharmacy.Entities
         [ForeignKey("Supplier")]
         public int SupplierId { get; set; }
         public virtual Supplier Supplier { get; set; } = null!;
-
         public virtual ICollection<SaleDetail> SaleDetails { get; set; } = new List<SaleDetail>();
     }
 }

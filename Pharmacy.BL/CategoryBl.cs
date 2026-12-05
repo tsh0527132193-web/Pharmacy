@@ -1,32 +1,47 @@
-﻿using Pharmacy.DAL;
+﻿using AutoMapper;
+using Pharmacy.DAL;
+using Pharmacy.DTO;
 using Pharmacy.Entities;
 
 namespace Pharmacy.BL
 {
     public class CategoryBl
     {
+        private static readonly IMapper mapper = new MapperConfiguration(cfg => cfg.AddProfile<PharmacyProfile>()).CreateMapper();
         private readonly CategoryDal dal = new CategoryDal();
-        public List<Category> GetAll()
+        public List<CategoryDTO> GetAll()
         {
-            return dal.GetAll().OrderBy(c => c.CategoryName).ToList();
+            List<Category> categories = dal.GetAll();
+            List<CategoryDTO> dtos = mapper.Map<List<CategoryDTO>>(categories);
+            return dtos.OrderBy(c => c.Name).ToList();
         }
-        public Category? GetById(int id)
+        public CategoryDTO? GetById(int id)
         {
             if (id <= 0)
                 throw new ArgumentException("Id must be a positive number");
-            return dal.GetById(id);
+
+            Category? category = dal.GetById(id);
+            if (category == null)
+                return null;
+
+            return mapper.Map<CategoryDTO>(category);
         }
-        public Category Add(Category category)
+        public CategoryDTO Add(CategoryDTO dto)
         {
-            category.CategoryId = 0;
-            Validate(category);
-            return dal.Add(category);
+            dto.Id = 0;
+            Validate(dto);
+
+            Category category = mapper.Map<Category>(dto);
+            Category saved = dal.Add(category);
+            return mapper.Map<CategoryDTO>(saved);
         }
-        public bool Update(int id, Category category)
+        public bool Update(int id, CategoryDTO dto)
         {
-            if (id != category.CategoryId)
+            if (id != dto.Id)
                 throw new ArgumentException("The id in the address does not match the id in the body");
-            Validate(category);
+            Validate(dto);
+
+            Category category = mapper.Map<Category>(dto);
             return dal.Update(category);
         }
         public bool Delete(int id)
@@ -35,17 +50,17 @@ namespace Pharmacy.BL
                 throw new ArgumentException("Id must be a positive number");
             return dal.Delete(id);
         }
-        private void Validate(Category category)
+        private void Validate(CategoryDTO dto)
         {
-            category.CategoryName = category.CategoryName.Trim();
+            dto.Name = dto.Name.Trim();
 
-            if (category.CategoryName == "")
+            if (dto.Name == "")
                 throw new ArgumentException("Category name is required");
 
-            if (category.CategoryName.Length > 50)
+            if (dto.Name.Length > 50)
                 throw new ArgumentException("Category name can have at most 50 characters");
 
-            if (dal.ExistsByName(category.CategoryName, category.CategoryId))
+            if (dal.ExistsByName(dto.Name, dto.Id))
                 throw new ArgumentException("A category with this name already exists");
         }
     }
